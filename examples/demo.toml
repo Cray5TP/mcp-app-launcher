@@ -1,0 +1,6 @@
+# Demo config: tests/fake_app.py opens its port 2 s after launch, like a slow GUI app.
+[apps.demo]
+exe = "python"
+args = ["tests/fake_app.py", "{port}", "2"]
+port = 9876
+minimize = false

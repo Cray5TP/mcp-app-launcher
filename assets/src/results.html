@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:720px;padding:52px 64px}
+h2{font:700 38px/1.1 Inter;letter-spacing:-.025em;margin:14px 0 8px}
+.lead{font:400 18px Inter;color:var(--text-secondary)}
+.panel{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-top:26px}
+.card{padding:22px 26px}
+.row{display:grid;grid-template-columns:70px 1fr 64px;align-items:center;gap:12px;margin-top:11px;font:500 14px 'JetBrains Mono';color:var(--text-secondary)}
+.row b{color:var(--text-primary);font-weight:600;text-align:right}
+.track{position:relative;height:20px}
+.fill{height:100%;border-radius:4px;background:var(--haiku)}
+.sleep{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--opus)}
+.sleeplbl{position:absolute;top:-24px;font:500 12px 'JetBrains Mono';color:var(--opus);transform:translateX(-100%);white-space:nowrap;padding-right:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.k{font:700 40px 'JetBrains Mono';letter-spacing:-.03em;margin:8px 0 6px}
+.d{font:400 15px/1.45 Inter;color:var(--text-secondary)}
+.sim{display:inline-block;font:600 11px 'JetBrains Mono';color:#0b0c0e;background:var(--fable);padding:3px 7px;border-radius:5px;margin-left:8px;vertical-align:2px}
+.foot{margin-top:16px}
+</style></head><body><div class="frame">
+<div class="eyebrow">MEASURED · <span id="m"></span> · python analysis/bench.py</div>
+<h2>Ready as soon as the port opens, every time</h2>
+<div class="lead">Real Blender 5.3.0 windows start in different times; one fixed sleep has to cover the slowest.</div>
+<div class="panel">
+ <div class="card"><div class="eyebrow">TIME TO READY, REAL BLENDER 5.3.0 WINDOW (5 RUNS, SECONDS)</div><div id="rows" style="margin-top:34px"></div></div>
+ <div class="card"><div class="eyebrow">FAKE APP <span class="sim">SIMULATED</span></div>
+   <div id="rows2" style="margin-top:34px"></div>
+   <div class="d" style="margin-top:14px">The fake app opens its port after 1.5 s or 4.0 s. The launcher returns after the app's own start (about 0.6 s of Python startup) plus the delay.</div></div>
+</div>
+<div class="cards">
+ <div class="card"><div class="eyebrow">DETECTION LAG</div><div class="k" style="color:var(--haiku)" id="k1"></div><div class="d" id="d1"></div></div>
+ <div class="card"><div class="eyebrow">REUSE (PORT ALREADY OPEN)</div><div class="k" style="color:var(--opus)" id="k2"></div><div class="d" id="d2"></div></div>
+ <div class="card"><div class="eyebrow">BLENDER, BACKGROUND MODE</div><div class="k" style="color:var(--sonnet)" id="k3"></div><div class="d">to the first line printed by a Python script (no window, no add-on). The windowed start above takes about 8 s.</div></div>
+</div>
+</div><script>
+const f1=x=>x.toFixed(1), $=id=>document.getElementById(id);
+$('m').textContent=D.machine;
+const mx=Math.ceil(D.win[D.win.length-1]);
+$('rows').innerHTML=D.win.map((w,i)=>`<div class="row"><span>run ${i+1}</span><div class="track"><div class="fill" style="width:${w/mx*100}%"></div>${i==0?`<div class="sleep" style="left:100%"></div><div class="sleeplbl" style="left:100%">sleep ${mx} s</div>`:`<div class="sleep" style="left:100%"></div>`}</div><b>${f1(w)} s</b></div>`).join('');
+const m2=6;
+$('rows2').innerHTML=Object.entries(D.fake).map(([k,v])=>`<div class="row" style="grid-template-columns:50px 1fr 56px"><span>${k} s</span><div class="track"><div class="fill" style="width:${v/m2*100}%;background:var(--fable)"></div></div><b>${f1(v)} s</b></div>`).join('');
+$('k1').textContent=Math.round(D.lag_med)+" ms";
+$('d1').textContent=`median over ${D.lag_n} simulated starts (range ${Math.round(D.lag_min)} to ${Math.round(D.lag_max)} ms). Polling and Windows loopback connect time.`;
+$('k2').textContent=D.reuse_ms.toFixed(1)+" ms";
+$('d2').textContent=`in-process median. As a separate command: ${Math.round(D.reuse_cli_ms)} ms, almost all Python startup.`;
+$('k3').textContent=f1(D.bg)+" s";
+</script></body></html>

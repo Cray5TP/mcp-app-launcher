@@ -1,0 +1,1 @@
+const D={"lag_med": 58.49135, "lag_min": 21.8375, "lag_max": 239.3961, "lag_n": 14, "win": [7.211, 7.469, 8.388, 8.511, 10.264], "win_med": 8.388, "win_ok": 5, "bg": 1.3276, "reuse_ms": 0.9727, "reuse_cli_ms": 262.5954, "fake": {"1.5": 2.1186, "4.0": 4.6259}, "machine": "Windows 11, Python 3.12.8, 32 logical CPUs"};

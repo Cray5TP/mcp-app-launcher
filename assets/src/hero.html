@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+h1{font:800 62px/1.04 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--opus),var(--haiku));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{padding:36px 36px 30px;position:relative}
+.stat .big{font:700 92px/1 'JetBrains Mono';letter-spacing:-.04em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter;color:var(--text-primary)}
+.stat .note{font:400 14px/1.5 Inter;color:var(--text-secondary);margin-top:14px}
+.bars{margin-top:24px;display:grid;gap:10px}
+.bar{height:14px;border-radius:4px}
+.row{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:5px}
+.row b{color:var(--text-primary);font-weight:500}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">mcp-app-launcher · start · reuse · stop</div>
+  <h1>No more <em>sleep 15</em><br>before your<br>MCP app is ready.</h1>
+  <p class="sub">Starts GUI apps that host an MCP bridge, minimized, only when needed. Waits for the port, reuses an open one, closes only what it started.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:var(--opus)"></span>Blender <small>5.3.0 timed</small></span>
+    <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>any app <small>TOML config</small></span>
+    <span class="chip"><span class="dot" style="background:var(--haiku)"></span>no dependencies</span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <div class="eyebrow" id="ey"></div>
+  <div class="big" id="big"></div>
+  <div class="lbl">to notice the app is ready, after its port opened</div>
+  <div class="bars">
+    <div><div class="row"><span>launcher, real Blender window (median)</span><b id="a"></b></div><div class="bar" id="ab" style="background:var(--haiku)"></div></div>
+    <div><div class="row"><span>blind sleep that covers the slowest run</span><b id="b"></b></div><div class="bar" style="background:var(--opus);width:100%"></div></div>
+  </div>
+  <div class="note">Detection lag uses a simulated app; the Blender bars are real. Reproduce: <span class="mono" style="color:var(--text-primary)">python analysis/bench.py</span></div>
+</div>
+</div><script>
+const f1=x=>x.toFixed(1);
+document.getElementById('big').textContent=Math.round(D.lag_med)+" ms";
+document.getElementById('ey').textContent="median of "+D.lag_n+" starts · Windows 11";
+const slow=D.win[D.win.length-1];
+document.getElementById('a').textContent=f1(D.win_med)+" s";
+document.getElementById('b').textContent=f1(slow)+" s";
+document.getElementById('ab').style.width=(D.win_med/slow*100)+"%";
+</script></body></html>

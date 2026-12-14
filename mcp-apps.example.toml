@@ -1,0 +1,20 @@
+# Copy to mcp-apps.toml and edit. ${VAR} in exe/args is expanded from the environment,
+# {port} is replaced by the port (also when you pass --port).
+
+[apps.blender]
+exe = "${BLENDER_EXE}"          # e.g. C:\Program Files\Blender Foundation\Blender 5.2\blender.exe
+# Blender MCP add-ons only serve in windowed mode, so the window is minimized, not hidden.
+# blendermcp_port is the property used by the popular "blender-mcp" add-on; use your add-on's own.
+args = ["--no-window-focus", "--python-expr", "import bpy; bpy.context.scene.blendermcp_port = {port}"]
+port = 9876
+ready_timeout = 120             # seconds; the first start can be slow (shader compile)
+
+# An app that is started through another program (Windows Store app, shell launcher):
+# [apps.rive]
+# exe = "explorer.exe"
+# args = ["shell:AppsFolder\\<your-app-AUMID>"]
+# pid_image = "Rive.exe"        # Windows: the new process with this image name is the app to track
+# port = 9791
+
+# Per-app options (defaults): ready_timeout = 120, settle = 1.0 (extra seconds to catch late
+# splash windows), minimize = true, stop_grace = 8.0 (seconds before a forced kill).

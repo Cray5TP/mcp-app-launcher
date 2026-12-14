@@ -1,0 +1,18 @@
+[project]
+name = "mcp-app-launcher"
+version = "0.1.0"
+description = "Start GUI apps that host an MCP bridge (Blender, Rive, ...) minimized, only when needed; reuse an open port; close them afterwards."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+mcp-app-launcher = "mcp_app_launcher:main"
+
+[tool.setuptools]
+py-modules = ["mcp_app_launcher"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
