@@ -26,6 +26,12 @@
 > [!TIP]
 > **Scripting an agent that talks to Blender or another GUI app over MCP?** Call `start` before your first request and `stop` after the last one. If you already have the app open, `start` sees the open port and leaves your window alone.
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: a script that guesses with a fixed sleep. Right: the launcher's real start, status and stop output on the same stand-in app that opens its port after 2 s. Regenerate with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 MCP bridges for GUI apps only work while the app's window is up: the Blender MCP add-on, for example, refuses to serve in background mode. Keeping the app open all day wastes memory, and a script that does `start app; sleep 15` is either too slow or too short, because a cold Blender start took 7 to 10 s here and varies from run to run. This tool starts the app minimized without stealing focus, polls the port every 50 ms, and tells you when it is ready.

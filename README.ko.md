@@ -26,6 +26,12 @@
 > [!TIP]
 > **에이전트가 MCP로 Blender 같은 GUI 앱과 대화하게 하고 있나요?** 첫 요청 전에 `start`, 마지막 요청 뒤에 `stop`을 부르면 돼요. 이미 앱을 열어 뒀다면 `start`가 열린 포트를 보고 창을 건드리지 않아요.
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 고정 sleep으로 짐작하는 스크립트, 오른쪽은 같은 모의 앱(포트가 2초 뒤에 열림)에 런처의 start·status·stop을 실제로 돌린 출력이에요. `python analysis/before_after.py`로 다시 만들 수 있어요.
+
 ## 🤔 왜 필요해요
 
 GUI 앱의 MCP 다리는 앱 창이 떠 있어야 동작해요. 예를 들어 Blender MCP 애드온은 백그라운드 모드에서는 서버를 안 열어요. 앱을 하루 종일 켜 두면 메모리가 아깝고, `start app; sleep 15`는 너무 느리거나 모자라요. 이 PC에서 Blender 첫 시작은 7~10초로 매번 달랐어요. 이 도구는 포커스를 뺏지 않고 최소화로 띄운 뒤 50 ms마다 포트를 확인해서, 준비되면 바로 알려 줘요.
