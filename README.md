@@ -26,6 +26,32 @@
 > [!TIP]
 > **Scripting an agent that talks to Blender or another GUI app over MCP?** Call `start` before your first request and `stop` after the last one. If you already have the app open, `start` sees the open port and leaves your window alone.
 
+## 🙋 New here?
+
+Some AI helpers can control desktop programs (for example the 3D program Blender) through a "bridge" called MCP, but only while that program's window is open and ready. If a script starts the program and just waits a fixed 15 seconds, it either waits too long or tries too early. `mcp-app-launcher` starts the program minimized, keeps checking until it is truly ready, and then tells your script. It also leaves a program alone if you had already opened it yourself, and closes only the ones it started. It is for people who run AI agents or scripts against desktop apps. The headline "58 ms" means: once the program is ready, the launcher notices within about a twentieth of a second, so nothing is wasted.
+
+### 📖 Words used here
+
+- **MCP (Model Context Protocol)**: a standard way for an AI helper to talk to another program and use its features.
+- **GUI app**: a normal program with windows and buttons, as opposed to a text-only command.
+- **Port**: a numbered "door" on your computer that a program opens when it is ready to receive messages. When the door opens, the program is ready.
+- **TCP connection**: the usual way two programs on a computer talk through a port. If a connection is accepted, the door is open.
+- **Polling**: checking again and again at short intervals ("is it ready yet?").
+- **sleep 15**: a script line that simply waits 15 seconds without checking anything.
+- **Minimized / focus**: minimized means the window is tucked into the taskbar. Focus is which window you are typing into; the launcher does not steal it.
+- **Add-on**: an extra plug-in installed inside a program. The Blender MCP add-on is what lets an AI talk to Blender.
+- **Background mode**: running Blender with no window at all.
+- **pid (process id)**: the number Windows gives each running program so it can be found and closed.
+- **Exit code**: a small number a command returns when it ends. 0 means success, 1 means it failed.
+- **Config file / TOML / JSON**: a plain text settings file; TOML and JSON are two ways of writing it.
+- **Environment variable (`${ENV_VAR}`)**: a named setting stored by your system, used so file paths are not written into the config.
+- **Median / n**: the middle value of the runs, and the number of runs.
+- **Latency / lag**: the waiting time between something happening and the tool noticing it.
+- **Simulated app / stand-in**: a small fake program that behaves like the real one for timing tests.
+- **SIGTERM / SIGKILL / taskkill**: ways to close a program: first ask politely, then force it if it does not obey.
+- **Shim**: a tiny launcher program that starts the real program and exits.
+- **Splash window**: the small start-up picture some programs show for a moment.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -77,6 +103,8 @@ Windows 11, Python 3.12.8, 32 logical CPUs, 2026-12-14. Reproduce: `python analy
 - **Real Blender 5.3.0 in window mode, 8.4 s median, 5 runs: 7.2, 7.5, 8.4, 8.5, 10.3 s** (includes the 1 s `settle`). The Blender window was launched by the launcher and minimized; after readiness no visible window of that process was left un-minimized, and the process and port were gone after `stop` in 5/5 runs. **What was NOT used:** the MCP add-on. A small socket server started from Blender's `--python-expr` stood in for it, so this measures Blender startup + minimize + port detection, not the add-on's own startup.
 - **Real Blender 5.3.0 in background mode (`-b`), 1.3 s median** from process start to the first line printed by a Python script (5 runs). No window, no add-on. Shown to say what a window costs.
 - **Fixed sleep, for comparison:** a blind sleep has to cover the slowest start (10.3 s here, so at least 11 s). The launcher returned between 7.2 and 10.3 s. That is a modest win on this PC; the bigger win is not failing when a start is slower than your guess.
+
+**How to read the numbers.** Detection lag: lower is better, and anything under a few hundred ms is invisible next to an app that takes seconds to start. Reuse time: should be near zero (1 ms), because nothing needs to start. Blender start-to-ready: this is mostly Blender's own start-up, so a wide spread (7.2 to 10.3 s) is normal; what matters is that the launcher follows the real time instead of a guess. "5/5 minimized and closed cleanly" is the good outcome; a lower count would mean a leftover window or process.
 
 ## ⚙️ How it works
 
