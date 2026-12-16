@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="MCP 앱이 준비될 때까지 sleep 15를 쓰지 않아요. 준비 감지 58 ms, 실측." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="MCP 앱이 준비될 때까지 sleep 15를 쓰지 않아요. 준비 감지 58 ms, 실측." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,14 +21,14 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="진짜 Blender 5.3.0 창 5번의 준비 시간, 가짜 앱, 재사용 시간" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="진짜 Blender 5.3.0 창 5번의 준비 시간, 가짜 앱, 재사용 시간" width="100%"></p>
 
 > [!TIP]
 > **에이전트가 MCP로 Blender 같은 GUI 앱과 대화하게 하고 있나요?** 첫 요청 전에 `start`, 마지막 요청 뒤에 `stop`을 부르면 돼요. 이미 앱을 열어 뒀다면 `start`가 열린 포트를 보고 창을 건드리지 않아요.
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="Before and after" width="100%"></p>
 
 왼쪽은 고정 sleep으로 짐작하는 스크립트, 오른쪽은 같은 모의 앱(포트가 2초 뒤에 열림)에 런처의 start·status·stop을 실제로 돌린 출력이에요. `python analysis/before_after.py`로 다시 만들 수 있어요.
 

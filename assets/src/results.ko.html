@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.ko.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:720px;padding:52px 64px}
+h2{font:700 38px/1.1 Inter,'Pretendard Variable','Noto Sans KR';letter-spacing:-.025em;margin:14px 0 8px}
+.lead{font:400 18px Inter,'Pretendard Variable','Noto Sans KR';color:var(--text-secondary)}
+.panel{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-top:26px}
+.card{padding:22px 26px}
+.row{display:grid;grid-template-columns:70px 1fr 64px;align-items:center;gap:12px;margin-top:11px;font:500 14px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:var(--text-secondary)}
+.row b{color:var(--text-primary);font-weight:600;text-align:right}
+.track{position:relative;height:20px}
+.fill{height:100%;border-radius:4px;background:var(--haiku)}
+.sleep{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--opus)}
+.sleeplbl{position:absolute;top:-24px;font:500 12px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:var(--opus);transform:translateX(-100%);white-space:nowrap;padding-right:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.k{font:700 40px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';letter-spacing:-.03em;margin:8px 0 6px}
+.d{font:400 15px/1.45 Inter,'Pretendard Variable','Noto Sans KR';color:var(--text-secondary)}
+.sim{display:inline-block;font:600 11px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:#0b0c0e;background:var(--fable);padding:3px 7px;border-radius:5px;margin-left:8px;vertical-align:2px}
+.foot{margin-top:16px}
+</style><style>body{word-break:keep-all}</style></head><body><div class="frame">
+<div class="eyebrow">MEASURED · <span id="m"></span> · python analysis/bench.py</div>
+<h2>포트가 열리는 즉시 준비돼요, 매번</h2>
+<div class="lead">실제 Blender 5.3.0 창은 시작 시간이 제각각이라, 고정 sleep 하나로는 가장 느린 경우까지 덮어야 해요.</div>
+<div class="panel">
+ <div class="card"><div class="eyebrow">준비까지 걸린 시간, 실제 BLENDER 5.3.0 창 (5회, 초)</div><div id="rows" style="margin-top:34px"></div></div>
+ <div class="card"><div class="eyebrow">모의 앱 <span class="sim">SIMULATED</span></div>
+   <div id="rows2" style="margin-top:34px"></div>
+   <div class="d" style="margin-top:14px">모의 앱은 1.5초 또는 4.0초 뒤에 포트를 열어요. 런처는 앱 자체의 시작(Python 시작 약 0.6초)에 이 지연을 더한 시간 뒤에 돌아와요.</div></div>
+</div>
+<div class="cards">
+ <div class="card"><div class="eyebrow">감지 지연</div><div class="k" style="color:var(--haiku)" id="k1"></div><div class="d" id="d1"></div></div>
+ <div class="card"><div class="eyebrow">재사용 (포트가 이미 열림)</div><div class="k" style="color:var(--opus)" id="k2"></div><div class="d" id="d2"></div></div>
+ <div class="card"><div class="eyebrow">BLENDER, 백그라운드 모드</div><div class="k" style="color:var(--sonnet)" id="k3"></div><div class="d">Python 스크립트가 첫 줄을 출력할 때까지예요 (창 없음, 애드온 없음). 위의 창 시작은 약 8초 걸려요.</div></div>
+</div>
+</div><script>
+const f1=x=>x.toFixed(1), $=id=>document.getElementById(id);
+$('m').textContent=D.machine;
+const mx=Math.ceil(D.win[D.win.length-1]);
+$('rows').innerHTML=D.win.map((w,i)=>`<div class="row"><span>${i+1}회</span><div class="track"><div class="fill" style="width:${w/mx*100}%"></div>${i==0?`<div class="sleep" style="left:100%"></div><div class="sleeplbl" style="left:100%">sleep ${mx}초</div>`:`<div class="sleep" style="left:100%"></div>`}</div><b>${f1(w)} s</b></div>`).join('');
+const m2=6;
+$('rows2').innerHTML=Object.entries(D.fake).map(([k,v])=>`<div class="row" style="grid-template-columns:50px 1fr 56px"><span>${k} s</span><div class="track"><div class="fill" style="width:${v/m2*100}%;background:var(--fable)"></div></div><b>${f1(v)} s</b></div>`).join('');
+$('k1').textContent=Math.round(D.lag_med)+" ms";
+$('d1').textContent=`모의 시작 ${D.lag_n}번의 중앙값 (범위 ${Math.round(D.lag_min)}~${Math.round(D.lag_max)} ms). 폴링과 Windows 루프백 연결 시간이에요.`;
+$('k2').textContent=D.reuse_ms.toFixed(1)+" ms";
+$('d2').textContent=`프로세스 안 중앙값이에요. 별도 명령으로는 ${Math.round(D.reuse_cli_ms)} ms이고, 거의 다 Python 시작 시간이에요.`;
+$('k3').textContent=f1(D.bg)+" s";
+</script></body></html>
